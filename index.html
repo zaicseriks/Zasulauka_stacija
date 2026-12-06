@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zasulauka stacija</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: mierīgs, dokumentāls stāsts par vietu, kā labs vietējās vēstures žurnāls.
+   IDEA: stacijas zīme un vilcienu saraksta tablo: stacijas nosaukumi, sliežu līnija, gadi kā atiešanas laiki.
+   PICTURE: ilustrēta stacijas ēka vakara gaismā ar sliedēm, kontakttīkla stabiem un vilcienu.
+   COLOUR and TYPE: tumši zils kā stacijas zīme, signāldzeltens akcents, ķieģeļsarkans tikai ēkai; Barlow Condensed virsrakstiem, Source Serif teksta lasīšanai.
+   LAYOUT: pilna platuma joslas; objekti pārmaiņus: teksts pret attēliem; laika josla kā sliežu līnija ar pieturām. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1720);--ink:light-dark(#18222c,#e6ebf0);--mut:light-dark(#5b6670,#9aa7b3);--line:light-dark(#dfe3e7,#26333f);--sign:#152a3d;--sign2:light-dark(#eef2f5,#14212d);--sig:#f2bb05;--brick:#b2492f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,.cond{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,5vw,48px);font-weight:700}h3{font-size:clamp(26px,3.4vw,32px);font-weight:700}
+p{margin:0 0 1em;max-width:68ch}a{color:inherit}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.note{font:13px/1.4 Barlow,sans-serif;color:var(--mut)}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{background:var(--sign);color:#fff;font:600 15px Barlow,sans-serif;z-index:20}
+nav .wrap{display:flex;gap:4px;align-items:center;padding:0 max(5vw,16px)}
+nav .brand{font:700 20px "Barlow Condensed",sans-serif;margin-right:auto;padding:12px 16px 12px 0;white-space:nowrap}
+nav .scroll{display:flex;gap:2px}
+nav .scroll a{flex:none;text-decoration:none;padding:12px 10px;min-height:44px;display:flex;align-items:center;border-bottom:3px solid transparent}
+nav .scroll a:hover,nav .scroll a:focus-visible{border-color:var(--sig);outline:none}
+@media(min-width:900px){nav{position:sticky;top:0}}
+@media(max-width:600px){nav .brand{display:none}}
+</style>
+<nav aria-label="Sadaļas"><div class="wrap"><span class="brand">Zasulauka stacija</span><div class="scroll">
+<a href="#vesture">Vēsture</a><a href="#laiks">Laika josla</a><a href="#objekti">Objekti</a><a href="#video">Video</a><a href="#audio">Intervija</a><a href="#skaitli">Infografika</a>
+</div></div></nav>
+
+<style>
+.hero{background:var(--sign);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end;gap:0;padding:0}
+.hero .txt{padding:clamp(32px,5vw,72px) max(5vw,16px);align-self:center}
+.plate{display:inline-block;background:#fff;color:var(--sign);font:700 15px Barlow,sans-serif;padding:4px 10px;border-radius:3px;margin-bottom:18px}
+.hero h1{font-size:clamp(52px,8vw,96px);font-weight:700}
+.hero .lede{font-size:19px;color:#d5dee6;margin-top:18px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font:600 15px Barlow,sans-serif;color:var(--sig)}
+.scene{height:clamp(300px,44vw,560px);position:relative;align-self:stretch}.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.scene{height:300px}}
+</style>
+<header class="hero">
+<div class="txt">
+<span class="plate">Rīga · Zasulauks · Tapešu iela 1</span>
+<h1>Zasulauka stacija</h1>
+<p class="lede">Kā neliela pietura Bolderājas līnijā kļuva par rūpnieciskās Pārdaugavas dzelzceļa mezglu. Kas notiek ap to šodien.</p>
+<div class="meta"><span>Atklāta 1873</span><span>Ēka 1912</span><span>Elektrificēta 1950</span></div>
+</div>
+<div class="scene"><img src="foto/01-stacija.jpg" alt="Zasulauka stacijas ēka no perona puses ar uzrakstu „ZASULAUKS”"></div>
+</header>
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,4vw,64px);align-items:start}
+.intro h2{margin-bottom:22px}
+.quote{border-left:4px solid var(--sig);padding:4px 0 4px 20px;font-size:22px;line-height:1.4}
+.quote .note{display:block;margin-top:10px}
+@media(max-width:760px){.intro{grid-template-columns:1fr}}
+</style>
+<section id="vesture" class="band"><div class="wrap intro">
+<div>
+<h2>No starpstacijas līdz dzelzceļa mezglam</h2>
+<p>Lielākajai daļai garāmbraucēju Zasulauks ir tikai pietura ceļā uz Jūrmalu vai centru. Taču, ielūkojoties šīs vietas vēsturē, atklājas daudz vairāk – stāsts par dzelzceļa attīstību, Pārdaugavas industrializāciju un apkārtnes pārmaiņām vairāku gadsimtu garumā.</p>
+<p>Zasulauka stacija, savulaik saukta par Zasenhof, atklāta 1873. gadā, kad Rīgā ostas vajadzībām būvēja dzelzceļu uz Bolderāju. Toreiz tā bija neliela starpstacija smilšainā, reti apdzīvotā apvidū. Četrus gadus vēlāk, 1877. gadā, tika atklāta Rīgas–Tukuma līnija, un caur Zasulauku sāka kursēt vilcieni Kurzemes virzienā.</p>
+<p>20. gs. sākumā Zasulauks kļuva par nozīmīgu kravu pārvadājumu punktu. Aptuveni 40 apkārtnes uzņēmumu šeit iekrāva produkciju un izkrāva izejvielas. Viens no pirmajiem uzņēmumiem bija tapešu fabrika, no kuras cēlies tuvējās Tapešu ielas nosaukums. Pieaugot stacijas nozīmei, 1912. gadā tika uzcelta tās pašreizējā ēka. Tās otrajā stāvā dzīvoja stacijas priekšnieks ar palīgiem, bet pirmajā stāvā bija sarga dzīvoklis.</p>
+<p>1950. gadā līniju elektrificēja. Vēlāk ēkā darbojās kafejnīca, pārtikas veikals un namu pārvalde. Šodien ēka lielākoties ir tukša, bet stacija joprojām strādā. Iekštelpās ir iespējams iegādāties biļetes vilcieniem, kas turpina kursēt gan uz Jūrmalu, gan Tukumu, piestājot Zasulaukā.</p>
+</div>
+<aside class="quote">„Nekādi ‘cara apartamenti’ te nebija.”<span class="note">Toms Altbergs, „Latvijas dzelzceļa” industriālā mantojuma eksperts, par darbinieku dzīvokļiem stacijas ēkā (LSM, 2025)</span></aside>
+</div></section>
+
+<style>
+#laiks{background:var(--sign2)}
+.track{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 0 18px;margin-top:28px}
+.stop{flex:0 0 clamp(200px,24vw,250px);scroll-snap-align:start;position:relative;padding:44px 20px 0 0}
+.stop::before{content:"";position:absolute;left:0;right:0;top:16px;height:6px;background:var(--sign)}
+:root[data-theme=dark] .stop::before{background:#5b7790}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stop::before{background:#5b7790}}
+.stop::after{content:"";position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:5px solid var(--sig)}
+.stop .yr{font:700 34px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.stop p{font-size:15.5px;line-height:1.5;margin:6px 0 0}
+.stop.fut::after{border-style:dashed}
+.tbtn{display:flex;gap:8px;margin-top:4px}
+.tbtn button{font:600 15px Barlow,sans-serif;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+.tbtn button:focus-visible{outline:3px solid var(--sig)}
+</style>
+<section id="laiks" class="band"><div class="wrap">
+<h2>Laika josla</h2>
+<div class="track" id="track" tabindex="0" aria-label="Laika josla, ritiniet sāniski"></div>
+<div class="tbtn"><button type="button" id="tprev" aria-label="Iepriekšējais">←</button><button type="button" id="tnext" aria-label="Nākamais">→</button></div>
+</div></section>
+
+<style>
+.obj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,60px);align-items:center;padding:clamp(28px,4vw,52px) 0;border-top:1px solid var(--line)}
+.obj:nth-child(even) .gal{order:-1}
+.obj .tag{font:600 14px Barlow,sans-serif;color:var(--mut);margin-bottom:8px;display:block}
+.obj h3{margin-bottom:14px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gal .m:first-child{grid-column:1/-1;aspect-ratio:16/10}
+.gal .m{aspect-ratio:4/3}
+.gal.one{grid-template-columns:1fr}
+.gal .m:last-child:nth-child(even){grid-column:1/-1;aspect-ratio:16/10}
+@media(min-width:761px){.obj{align-items:start}.obj>div:first-child{position:sticky;top:80px}}
+@media(max-width:760px){.obj{grid-template-columns:1fr}.obj:nth-child(even) .gal{order:0}}
+.m{margin:0;position:relative;overflow:hidden;border-radius:6px;background:var(--sign2)}
+.m img,.m video{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.m figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 8px;font:13px/1.35 Barlow,sans-serif;color:#fff;background:linear-gradient(transparent,rgba(10,20,30,.8))}
+.m.empty{display:grid;place-items:center;text-align:center;cursor:pointer;border:2px dashed var(--line);background:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,var(--line) 45%,transparent) 14px 15px),var(--sign2)}
+.m.empty img,.m.empty video{display:none}
+.m.empty figcaption{position:static;background:none;color:var(--mut);padding:16px;font-size:14px}
+.m.empty figcaption::before{content:"Attēla vieta · ";font-weight:600;color:var(--ink)}
+.m.empty:focus-visible{outline:3px solid var(--sig)}
+</style>
+<section id="objekti" class="band"><div class="wrap">
+<h2>Stacija un tās apkārtne</h2>
+<p class="note" style="margin-top:10px">Uzklikšķiniet uz attēla, lai to palielinātu.</p>
+<div id="objs"></div>
+</div></section>
+
+<style>
+#video{background:var(--sign);color:#fff}
+#video .note{color:#aebdca}
+.vgrid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.vid{aspect-ratio:9/16;border-radius:14px;background:#000;box-shadow:0 0 0 6px #0d1b28,0 24px 60px rgba(0,0,0,.45)}
+.vid video{cursor:default;object-fit:contain;background:#000}
+.vtxt h2{margin-bottom:18px}.vtxt p{color:#d5dee6}
+.vlist{list-style:none;padding:0;margin:22px 0;display:grid;gap:10px}
+.vlist li{font:600 16px Barlow,sans-serif;padding-left:26px;position:relative}
+.vlist li::before{content:"";position:absolute;left:0;top:5px;width:12px;height:12px;border-radius:50%;border:3px solid var(--sig)}
+@media(max-width:760px){.vgrid{grid-template-columns:1fr}.vid{max-width:340px;width:100%;margin:0 auto}}
+</style>
+<section id="video" class="band"><div class="wrap vgrid">
+<figure class="m vid" data-kind="video"><video controls preload="metadata" playsinline poster="media/zasulauks-poster.jpg" src="media/zasulauks.mp4" aria-label="Video: Zasulauka stacija"></video></figure>
+<div class="vtxt">
+<h2>Vieta, kas mainījusies līdz nepazīšanai</h2>
+<p>Melnbalts stāsts par Zasulauka staciju: no Rīgas–Bolderājas līnijas atklāšanas 1873. gadā līdz mūsdienām, kad vilcieni joprojām kursē, bet daudz kas no agrākās apkaimes palicis tikai atmiņās.</p>
+<ul class="vlist"><li>Stacijas ēka un tās detaļas</li><li>Perons un garāmbraucoši vilcieni</li><li>Sliedes un kontakttīkls</li></ul>
+<p class="note">Video ilgums 1:22. Ieteicams skatīties ar skaņu.</p>
+</div>
+</div></section>
+
+<style>
+.aud{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:26px}
+.ac{background:var(--sign2);border-radius:8px;padding:22px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 18px;align-items:start;grid-template-rows:1fr auto;transition:box-shadow .2s}
+.ac .ico{width:64px;height:64px;border-radius:50%;background:var(--sign);display:grid;place-items:center}
+.ac h3{font-size:22px;line-height:1.15}
+.ac p{font-size:15px;margin:0;color:var(--mut)}
+.ac audio{grid-column:1/-1;width:100%;margin-top:14px;align-self:end}
+.ahead{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;justify-content:space-between}
+.playall{font:600 16px Barlow,sans-serif;min-height:48px;padding:0 22px;border:0;border-radius:24px;background:var(--sign);color:#fff;cursor:pointer;white-space:nowrap}
+.playall span{color:var(--sig)}.playall:focus-visible,.ac audio:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+.ac .q{font:700 14px Barlow,sans-serif;color:var(--mut);display:block;margin-bottom:2px}
+.ac.on{box-shadow:inset 4px 0 0 var(--sig)}
+.ac .miss{grid-column:1/-1;margin-top:14px;padding:12px;border:2px dashed var(--line);border-radius:6px;font:14px Barlow,sans-serif;color:var(--mut);cursor:pointer;text-align:center;min-height:44px}
+</style>
+<section id="audio" class="band"><div class="wrap">
+<div class="ahead"><div><h2>Klausies: stacija cilvēku atmiņās</h2><p class="note" style="margin-top:10px">Par Zasulauka staciju stāsta apkaimes iedzīvotāja. Četras atbildes uz jautājumiem par to, kā vieta mainījusies. Izvēlieties jautājumu vai noklausieties visas pēc kārtas.</p></div><button type="button" class="playall" id="playall">▶ Klausīties visus <span>(6 min)</span></button></div>
+<div class="aud" id="auds"></div>
+</div></section>
+
+<style>
+#skaitli{background:var(--sign2)}
+.inf{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,60px);margin-top:28px;align-items:start}
+.figs div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.figs b{font:700 clamp(30px,4vw,42px) "Barlow Condensed",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.figs span{font:16px Barlow,sans-serif;color:var(--mut);text-align:right}
+.line{background:var(--bg);border-radius:8px;padding:24px}
+.line h3{font-size:24px;margin-bottom:4px}
+.sta{list-style:none;margin:18px 0 0;padding:0;position:relative}
+.sta::before{content:"";position:absolute;left:13px;top:10px;bottom:10px;width:6px;background:var(--sign)}
+.sta li{position:relative;padding:0 0 16px 46px}
+.sta li::before{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:5px solid var(--sign)}
+.sta li.here::before{border-color:var(--sig);background:var(--sig)}
+.sta .n{font:700 22px "Barlow Condensed",sans-serif}
+.sta .d{font:15px/1.4 Barlow,sans-serif;color:var(--mut);display:block}
+.sta .near{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sta .near i{font:600 13px Barlow,sans-serif;font-style:normal;background:var(--sign2);padding:3px 9px;border-radius:20px}
+.bars{margin-top:30px}
+.bars h3{font-size:24px;margin-bottom:10px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font:15px Barlow,sans-serif;padding:5px 0}
+.bar .t{height:16px;background:var(--line);border-radius:3px;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--sign)}
+.bar.hi .t i{background:var(--sig)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+:root[data-theme=dark] .sta::before,:root[data-theme=dark] .bar .t i{background:#5b7790}:root[data-theme=dark] .sta li::before{border-color:#5b7790}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sta::before,:root:not([data-theme=light]) .bar .t i{background:#5b7790}:root:not([data-theme=light]) .sta li::before{border-color:#5b7790}}
+.sta li.here::before{border-color:var(--sig)!important}.bar.hi .t i{background:var(--sig)!important}
+@media(max-width:760px){.inf{grid-template-columns:1fr}}
+@media(max-width:480px){.bar{grid-template-columns:minmax(0,1fr) 3.5em}.bar .t{grid-column:1/-1;order:3}}
+</style>
+<section id="skaitli" class="band"><div class="wrap">
+<h2>Stacija skaitļos</h2>
+<div class="inf">
+<div>
+<div class="figs" id="figs"></div>
+<div class="bars"><h3>Cik gadus pastāv</h3><div id="bars"></div><p class="note" style="margin-top:8px">Gadi līdz 2026. gadam.</p></div>
+</div>
+<div class="line"><h3>Līnija Rīga – Tukums: Zasulauka posms</h3><p class="note">Shēma, nav mērogā.</p><ol class="sta" id="sta"></ol></div>
+</div>
+</div></section>
+
+<style>
+footer{background:var(--sign);color:#c3d0db;font:14px Barlow,sans-serif;padding:24px max(5vw,16px)}
+.lb{position:fixed;inset:0;background:rgba(8,14,20,.92);display:none;place-items:center;z-index:50;padding:20px;cursor:zoom-out}
+.lb.on{display:grid}.lb img{max-width:100%;max-height:82vh;border-radius:4px}.lb p{color:#e6ebf0;font:15px Barlow,sans-serif;text-align:center;margin:12px auto 0}
+.lb button{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#152a3d;font:700 20px Barlow,sans-serif;cursor:pointer}
+</style>
+<footer><div class="wrap">Multimediāls stāsts par Zasulauka staciju · Autori: Matīss Mendriķis, Ēriks Zaics, Marta Jansone, Alise Anna Būmane, Emīls Gauris, Rimants Kalvins Stanga</div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Attēla skats"><button type="button" aria-label="Aizvērt">×</button><div><img id="lbi" alt=""><p id="lbc"></p></div></div>
+<input type="file" id="pick" hidden>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const T=[
+['1873','Atklāta Zasulauka dzelzceļa stacija, kas savienoja līniju Rīga–Bolderāja.'],
+['1877','Atklāta Rīgas–Tukuma līnija; Zasulaukā pietur vilcieni uz Jūrmalu.'],
+['1896','Pēc vairāku gadu gaidīšanas darbu sāk Zasulauka vērpšanas un aušanas manufaktūra.'],
+['1898','Frīdrihs Canders pārceļas uz koka namu Candera ielā 1 un dzīvo tur līdz 1913. gadam.'],
+['~1900','Pārdaugavas rūpnīcas, sākot ar tapešu fabriku, izmanto staciju kravām.'],
+['1912','Uzcelta pašreizējā stacijas ēka ar darbinieku dzīvokļiem.'],
+['1950','Dzelzceļa līnija tiek elektrificēta; sāk kursēt elektrovilcieni.'],
+['1960','Pie Candera bijušās mājas Bārtas ielā 1 atklāj piemiņas plāksni; 1962. gadā iela iegūst Candera vārdu.'],
+['1960','Atklāta Depo stacija pie Zasulauka lokomotīvju depo.'],
+['1987','Candera ielā 1 atver Frīdriha Candera memoriālo muzeju zinātnieka 100. dzimšanas dienai.'],
+['1993','Zasulauka manufaktūra beidz darbu kā valsts uzņēmums.'],
+['2004','Māju pārdod privātīpašumā; muzeja ekspozīcija pārceļas uz LU ēku Raiņa bulvārī 19.'],
+['2016','Nodeg pamestais manufaktūras strādnieku klubs Bārtas ielā.'],
+['2022','Pēc iedzīvotāju iniciatīvas pie bijušā „Līķu dīķa” atklāts Zasulauka manufaktūras parks.'],
+['2025','Ēka lielākoties tukša; dzelzceļš meklē nomniekus, apsver viesnīcu.'],
+['Nākotnē','„Rail Baltica” sliežu ceļu un jaunas stacijas ēkas izbūve blakus esošajai Zasulauka stacijai.',1]
+];
+const tr=document.getElementById('track');
+tr.innerHTML=T.map(t=>`<div class="stop${t[2]?' fut':''}"><div class="yr">${t[0]}</div><p>${t[1]}</p></div>`).join('');
+const step=d=>tr.scrollBy({left:d*tr.querySelector('.stop').offsetWidth,behavior:'smooth'});
+document.getElementById('tprev').onclick=()=>step(-1);document.getElementById('tnext').onclick=()=>step(1);
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){step(1);e.preventDefault()}if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}});
+
+/* Objekti. Lai ievietotu attēlu, ierakstiet faila nosaukumu laukā src, piem. 'foto/stacija1.jpg'. */
+const O=[
+{tag:'Tapešu iela 1 · 1912',h:'Stacijas ēka',t:['Viena no lielākajām staciju ēkām Latvijā, vairāk nekā 1300 m² platībā. Pirmajā stāvā savulaik strādāja veikaliņi un kafejnīca, bet augšstāvos bija dienesta dzīvokļi stacijas priekšniekam un darbiniekiem, kuriem bija jābūt sasniedzamiem visu diennakti.','Automatizācija lielā mērā aizstājusi darbiniekus, tāpēc ēka pašlaik stāv pustukša. „Latvijas dzelzceļš” meklē nomniekus, ir izskanējusi ideja bijušajos dzīvokļos ierīkot viesnīcu.'],img:[['foto/04-karogs.jpg','Stacijas ēkas fasāde ar Latvijas karogu'],['foto/06-atspulgs.jpg','Uzgaidāmā telpa stikla atspulgā'],['foto/02-kafijas-automats.jpg','Kafijas automāts pie stacijas ieejas']]},
+{tag:'3 peroni · 4 sliežu ceļi',h:'Peroni un sliedes',t:['Zasulauka stacijā ir trīs peroni un četri sliežu ceļi. Kopš 1950. gada līnija ir elektrificēta, un caur staciju kursē elektrovilcieni uz Jūrmalu un Tukumu.','Virs sliedēm stiepjas kontakttīkla konstrukcijas, un stacijā joprojām strādā dežurants, kas vada vilcienu kustību.','Pie Zasulauka stacijas jau kopš 1930. gada kursē tramvajs – sākotnēji 8. maršruts, vēlāk 2. maršruts, bet kopš 2025. gada maija atkal 8. maršruts, kas savieno Tapešu ielu ar Mīlgrāvi. Pie pieturas „Zasulauka stacija” saglabājusies arī neliela balta bijušā tramvaja dispečera punkta ēka.'],img:[['foto/09-vilciens-no-lejas.jpg','Vilciens pienāk Zasulauka stacijā'],['foto/08-vilciens-no-augsas.jpg','Stacija un sliedes no augšas'],['foto/07-sliedes.jpg','Perons un kontakttīkls'],['foto/31-darbinieks.jpg','Dzelzceļa darbinieks pie sliedēm'],['foto/12-dispicera-punkts.jpg','Vecais tramvaja dispečera punkts pie pieturas „Zasulauka stacija”'],['foto/25-zimes.jpg','Virzienu norādes pie stacijas']]},
+{tag:'Ceļā no stacijas',h:'Kravu stacija un muitas zona',t:['Blakus stacijai atrodas bijušā kravu stacija un muitas zona. Aiz žoga ar nodilušo uzrakstu „Muitas zona” sakrautas paletes, tā ir liecība par laiku, kad šeit kursēja kravas uz Pārdaugavas rūpnīcām.','Netālu atrodas slēgtais veikals ar uzrakstu „Dzirkstošie dzērieni”, kā arī vēl strādājošais stūra veikals „Norma”. Pie pašas stacijas ēkas ir manāmas liecības par trikotāžas veļas veikala „Rita” kādreizējo darbību.'],img:[['foto/27-muitas-zona.jpg','Vārti ar izkārtni „Muitas zona”'],['foto/26-paletes.jpg','Palešu kaudzes aiz betona žoga'],['foto/13-grafiti.jpg','Grafiti uz betona žoga ceļā no stacijas'],['foto/16-dzirstosie-dzerieni.jpg','Slēgtais veikaliņš „Dzirkstošie dzērieni”'],['foto/15-veikals.jpg','Tagadējais pārtikas veikals netālu no stacijas'],['foto/11-vela.jpg','Slēgtais trikotāžas veikals']]},
+{tag:'Frīdriha Candera iela 1 · 1898–1913',h:'Frīdriha Candera māja',t:['Šajā koka namā no 1898. līdz 1913. gadam dzīvoja raķešu dzinēju konstruktors un kosmonautikas pionieris Frīdrihs Canders. 1960. gadā pie mājas, kas toreiz atradās Bārtas ielā 1, atklāja piemiņas plāksni, bet 1962. gadā iela ieguva zinātnieka vārdu. Daudz paveica mājas toreizējā īpašniece Anna Šmite, kas sarakstījās ar Candera ģimeni un rūpējās par viņa piemiņu.','1987. gadā, Candera 100. dzimšanas dienai, šeit atvēra memoriālo muzeju. Pēc tam, kad 2004. gadā māja nonāca privātīpašumā, ekspozīcija pārcēlās uz Latvijas Universitātes ēku Raiņa bulvārī 19. Šodien Candera piemiņu glabā LU Muzejs, kur 2023. gadā atklātajā ekspozīcijā vairāk nekā astoņus metrus garš murālis attēlo tieši šo Zasulauka māju. Pats nams joprojām stāv, un tā aizmugurē nu slejas moderna piebūve.','Mūsdienās mājā atkal notiek pētniecība tikai citā jomā. Pie žoga esošā izkārtne aicina piedalīties ķermeņa mērījumu pētījumā, kura dati palīdzēs izveidot labākus pieguļošos apģērbus. Dalībnieki var vienlaikus apskatīt arī Candera māju.'],img:[['foto/14-fridriha-candera-maja.jpg','Frīdriha Candera māja Frīdriha Candera ielā 1'],['foto/30-candera-izkartne.jpg','Izkārtne pie mājas žoga: „Candera mājā notiek īsts pētījums”']]},
+{tag:'Otrpus sliedēm · 1896–1993',h:'Zasulauka manufaktūra',t:['Rūpniecība Zasulaukā sākās ilgi pirms dzelzceļa. 1765. gadā Zasumuižu ieguva Jānis Šteinhauers, kas te uzcēla pirmo Rīgas papīra manufaktūru. Vēlāk tās vietā darbojās vadmalas fabrika, bet 1833. gadā tās jaunais īpašnieks Georgs Ādolfs Tīlo dzirnavu vietā uzstādīja tvaika mašīnu.','Lielā tekstilrūpnīcas ēra sākās 19. gadsimta beigās. Zasulauka vērpšanas un aušanas manufaktūru dibināja 1885. gadā, bet darbu tā drīkstēja sākt tikai 1896. gada janvārī. Centrālo korpusu ar pulksteņtorni projektēja arhitekts Vilhelms Bokslafs, un, augot ražošanai, fabrikai piebūvēja arvien jaunus korpusus. 1900. gadā šeit strādāja 950 cilvēku, bet 1913. gadā jau 1800. Fabrikā ražoja galvenokārt kokvilnas dziju un audumus.','1940. gadā padomju vara fabriku nacionalizēja. Padomju laikā tā vairākkārt mainīja nosaukumu: bija gan apvienības „Sarkanā tekstilniece” galvenais uzņēmums, gan „Rīgas manufaktūras” filiāle. Kā valsts uzņēmums fabrika darbojās līdz 1993. gadam.','Pēc tam teritorija pamazām pamira. Šodien sarkano ķieģeļu korpusi stāv daļēji tukši, kādā stūrī strādā uzņēmumi, bet daļā telpu un teritorijas ierīkots peintbola un lāzertaga parks.'],img:[['foto/17-rupnica.jpg','Ieeja manufaktūras teritorijā'],['foto/21-grafiti2.jpg','Grafiti uz fabrikas žoga']]},
+{tag:'Bārtas iela 6 · 19. gs.',h:'Strādnieku klubs, kas nodega',t:['Pie basketbola laukuma, starp kokiem, redzama sagruvusi trīsstāvu ēka bez jumta. Visticamāk, tas ir bijušais manufaktūras strādnieku klubs jeb kultūras nams. Šī 19. gadsimtā celtā ēka ar kolonnām rotātu ieeju bija fabrikas sabiedriskās dzīves centrs, te notika balles, sapulces un citi pasākumi.','Pēc fabrikas slēgšanas nams ilgi bija pamests, ar aizsistām durvīm un logiem. 2016. gada jūlijā tas aizdegās. Uguns sākās trešajā stāvā, pēc pāris stundām iegāzās jumts, un ugunsgrēks aptvēra 1400 m². Ugunsgrēka cēlonis tā arī netika noskaidrots. Kopš tā laika ēka stāv kā drupas.'],img:[['foto/20-pamesta-celtne.jpg','Nodegušā strādnieku kluba drupas']]},
+{tag:'Pie fabrikas mūriem · 2022',h:'Zasulauka manufaktūras parks',t:['Parkā ir divi dīķi, kas sākotnēji piederēja fabrikai un kalpoja kā attīrīšanas dīķi rūpnīcas ūdenim. Vēl 2016. gadā, kad dega strādnieku klubs, ugunsdzēsēji ņēma ūdeni no dīķa.','Vietējie šo dīķi kādreiz sauca par „Līķu dīķi”. Apkārtne bija nolaista, un cilvēki to apgāja ar līkumu. Par dīķi klīda mīti. Viens no tiem ir tāds, ka tā dzelmē guļot nogrimis „žigulis” un tanks.','Biedrība „Zasulaukam un Šampēterim” iesniedza parka atjaunošanas un uzlabošanas ideju Rīgas līdzdalības budžeta konkursā. Projekts 2020. gadā ieguva 3105 iedzīvotāju balsis, bet 2022. gada rudenī parks bija gatavs, tika atjaunots sporta laukums ar jauniem basketbola groziem un āra trenažieriem, pie dīķa uzbūvētas kāpnes, koka terase un laipa, atjaunota arī vēsturiskā gājēju taka. Grafiti apgleznotās fabrikas sienas tagad ir parka fons, un dīķī peld pīles.'],img:[['foto/22-piles.jpg','Pīles bijušajā „Līķu dīķī”'],['foto/19-basketbola-laukums.jpg','Atjaunotais basketbola laukums ar kluba drupām fonā'],['foto/28-trenazieri.jpg','Jaunie āra trenažieri'],['foto/18-koki.jpg','Parka koki rudenī'],['foto/24-grafiti4.jpg','Sienas gleznojums ar staciju un vilcienu'],['foto/23-grafiti3.jpg','Apkaimes emblēma „Zasulauks Šampēteris”']]},
+{tag:'Nākotne',h:'Rail Baltica pie Zasulauka',t:['Blakus esošajai Zasulauka stacijai paredzēta „Rail Baltica” sliežu ceļu un jaunas stacijas ēkas izbūve. Līnija Zasulaukā ienāks no Āgenskalna puses un ies starp Zasulauku un Šampēteri.','Projekts paredz arī gājēju infrastruktūras uzlabošanu, tādēļ sliežu šķērsošana starp abām apkaimēm kļūs ērtāka.'],img:[['foto/10-sliedes2.jpg','Sliedes, kas aiziet tālumā']]}
+];
+document.getElementById('objs').innerHTML=O.map(o=>`<article class="obj"><div><span class="tag">${o.tag}</span><h3>${o.h}</h3>${o.t.map(p=>`<p>${p}</p>`).join('')}</div><div class="gal${o.img.length===1?' one':''}">${o.img.map(i=>`<figure class="m"><img loading="lazy" alt="${esc(i[1])}" src="${esc(i[0])}"><figcaption>${esc(i[1])}</figcaption></figure>`).join('')}</div></article>`).join('');
+
+/* Audio: jautājumi un ieraksti */
+const A=[
+['1. jautājums','Vai stacija gadu gaitā ir ļoti mainījusies? Kā tieši?','audio/1-izmainas-agrak.mp3','2:26'],
+['2. jautājums','Vai jums ir kāds īpašs notikums vai piedzīvojums, kas saistās ar šo vietu?','audio/3-notikums.mp3','2:25'],
+['3. jautājums','Vai ir kāda lieta, ko cilvēki par šo staciju nezina, bet vajadzētu zināt?','audio/4-ko-nezina.mp3','0:19'],
+['4. jautājums','Ja jums būtu iespēja kaut ko mainīt vai uzlabot, kas tas būtu?','audio/5-ko-mainit.mp3','1:07']
+];
+const ico='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#f2bb05" stroke-width="2"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>';
+document.getElementById('auds').innerHTML=A.map(a=>`<div class="ac"><div class="ico">${ico}</div><div><span class="q">${a[0]} · ${a[3]}</span><h3>${a[1]}</h3></div><audio controls preload="none" src="${esc(a[2])}" aria-label="${esc(a[0])}"></audio></div>`).join('');
+const auds=[...document.querySelectorAll('.ac audio')];let chain=false;
+auds.forEach((x,i)=>{
+ x.addEventListener('play',()=>{auds.forEach(o=>{if(o!==x)o.pause()});document.querySelectorAll('.ac').forEach(c=>c.classList.toggle('on',c.contains(x)))});
+ x.addEventListener('ended',()=>{if(chain&&auds[i+1]){auds[i+1].currentTime=0;auds[i+1].play().catch(()=>{})}else chain=false});
+});
+document.getElementById('playall').addEventListener('click',()=>{chain=true;auds[0].currentTime=0;auds[0].play().catch(()=>{chain=false})});
+
+const F=[['1873','atklāšanas gads'],['1912','pašreizējā ēka uzcelta'],['1300+ m²','ēkas platība'],['3 / 4','peroni / sliežu ceļi'],['~40','uzņēmumi, kas lietoja staciju 20. gs. sākumā']];
+document.getElementById('figs').innerHTML=F.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+const B=[['Zasulauka stacija',1873,1],['Stacijas ēka',1912],['Elektrovilcieni',1950],['Depo stacija',1960],['Manufaktūras parks',2022]];
+const max=2026-1873;
+document.getElementById('bars').innerHTML=B.map(b=>`<div class="bar${b[2]?' hi':''}"><span>${b[0]}</span><div class="t"><i style="width:${((2026-b[1])/max*100).toFixed(1)}%"></i></div><b>${2026-b[1]}</b></div>`).join('');
+const S=[['Rīga','Pasažieru stacija',[]],['Torņakalns','Līniju sazarojums uz Jelgavu un Tukumu',[]],['Zasulauks','Stacija kopš 1873, ēka 1912',['Muitas zona','Candera māja','Manufaktūra','Zasulauka manufaktūras parks'],1],['Depo','Atklāta 1960',['Zasulauka depo','„Vivi” darbnīcas']],['Zolitūde','Tālāk uz Jūrmalu un Tukumu',[]]];
+document.getElementById('sta').innerHTML=S.map(s=>`<li class="${s[3]?'here':''}"><span class="n">${s[0]}</span><span class="d">${s[1]}</span>${s[2].length?`<span class="near">${s[2].map(n=>`<i>${n}</i>`).join('')}</span>`:''}</li>`).join('');
+
+/* Tukšās mediju vietas */
+const pick=document.getElementById('pick');let target=null;
+const mark=f=>{const el=f.querySelector('img,video');if(!el.getAttribute('src')){f.classList.add('empty');f.tabIndex=0;f.setAttribute('role','button')}else{el.addEventListener('error',()=>{f.classList.add('empty');f.tabIndex=0},{once:true})}};
+document.querySelectorAll('.m').forEach(mark);
+const choose=t=>{target=t;pick.accept=t.dataset.kind==='audio'?'audio/*':t.dataset.kind==='video'?'video/*':'image/*';pick.value='';pick.click()};
+document.addEventListener('click',e=>{const f=e.target.closest('.m.empty,.miss');if(f){choose(f);return}const im=e.target.closest('.m:not(.empty) img');if(im)openLb(im)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.m.empty,.miss')){e.preventDefault();choose(e.target)}if(e.key==='Escape')closeLb()});
+pick.addEventListener('change',()=>{const file=pick.files[0];if(!file||!target)return;const url=URL.createObjectURL(file);
+if(target.classList.contains('miss')){const a=document.createElement('audio');a.controls=true;a.src=url;a.style.cssText='grid-column:1/-1;width:100%;margin-top:14px';target.replaceWith(a)}
+else{const el=target.querySelector('img,video');el.src=url;target.classList.remove('empty');target.removeAttribute('role');target.removeAttribute('tabindex')}});
+
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+function openLb(im){lbi.src=im.src;lbi.alt=im.alt;lbc.textContent=im.alt;lb.classList.add('on');lb.querySelector('button').focus()}
+function closeLb(){lb.classList.remove('on')}
+lb.addEventListener('click',closeLb);
+}
+</script>
+</body>
+</html>
